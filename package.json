@@ -2,7 +2,7 @@
   "name": "tg_whitepage_gen",
   "version": "0.1.0",
   "description": "Telegram bot that generates complete websites via a pipeline of cooperating AI agents.",
-  "author": "mrrns",
+  "author": "Maor Nissan",
   "license": "MIT",
   "scripts": {
     "build": "nest build",
