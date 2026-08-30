@@ -11,7 +11,7 @@ async function bootstrap(): Promise<void> {
 
   const config = app.get<ConfigService<AppConfig, true>>(ConfigService);
   const port = config.get('port', { infer: true });
-  await app.listen(port);
+  await app.listen(3002);
 
   const logger = new Logger('Bootstrap');
   logger.log(`HTTP health endpoint on http://localhost:${port}/health`);

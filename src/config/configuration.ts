@@ -5,9 +5,11 @@ export type LlmProviderName =
   | 'openai'
   | 'azure'
   | 'bedrock'
+  | 'openrouter'
   | 'mock';
+
 export type ImageProviderName = 'unsplash' | 'pexels' | 'mock';
-export type ImageGenProviderName = 'openai' | 'azure' | 'mock';
+export type ImageGenProviderName = 'openai' | 'azure' | 'mock' | 'openrouter';
 
 export interface DatabaseConfig {
   url?: string;
@@ -35,6 +37,8 @@ export interface LlmConfig {
   bedrockEndpoint: string;
   bedrockProject: string;
   bedrockIsClaude: boolean;
+  openrouterApiKey?: string;
+  openrouterModel: string;
   maxTokens: number;
   temperature: number;
 }
@@ -60,6 +64,8 @@ export interface ImageGenConfig {
   azureEndpoint?: string;
   azureDeployment?: string;
   azureApiVersion: string;
+  openrouterApiKey?: string;
+  openrouterModel: string;
 }
 
 export interface TelegramConfig {
@@ -128,6 +134,9 @@ export default (): AppConfig => {
       bedrockIsClaude: bool(process.env.BEDROCK_IS_CLAUDE, false),
       maxTokens: int(process.env.LLM_MAX_TOKENS, 4096),
       temperature: Number(process.env.LLM_TEMPERATURE ?? 0.7),
+      openrouterApiKey: process.env.OPENROUTER_API_KEY,
+      openrouterModel:
+        process.env.OPENROUTER_MODEL ?? '~anthropic/claude-opus-latest',
     },
     images: {
       provider: (process.env.IMAGE_PROVIDER as ImageProviderName) ?? 'mock',
@@ -152,6 +161,12 @@ export default (): AppConfig => {
       azureDeployment: process.env.IMAGEGEN_AZURE_OPENAI_DEPLOYMENT,
       azureApiVersion:
         process.env.IMAGEGEN_AZURE_OPENAI_API_VERSION ?? '2024-10-21',
+      openrouterApiKey:
+        process.env.IMAGEGEN_OPENROUTER_API_KEY ??
+        process.env.OPENROUTER_API_KEY,
+      openrouterModel:
+        process.env.IMAGEGEN_OPENROUTER_MODEL ??
+        '~anthropic/claude-opus-latest',
     },
   };
 };

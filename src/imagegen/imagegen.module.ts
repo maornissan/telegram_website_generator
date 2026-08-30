@@ -6,6 +6,7 @@ import { IMAGEGEN_PROVIDER, type ImageGenProvider } from './imagegen.types';
 import { AzureOpenAiImageGenProvider } from './providers/azure-openai-imagegen.provider';
 import { MockImageGenProvider } from './providers/mock-imagegen.provider';
 import { OpenAiImageGenProvider } from './providers/openai-imagegen.provider';
+import { OpenRouterImageGenProvider } from './providers/openrouter-imagegen.provider';
 
 @Global()
 @Module({
@@ -21,6 +22,12 @@ import { OpenAiImageGenProvider } from './providers/openai-imagegen.provider';
           return new OpenAiImageGenProvider({
             apiKey: cfg.openaiApiKey,
             model: cfg.model,
+          });
+        }
+        if (cfg.provider === 'openrouter' && cfg.openrouterApiKey) {
+          return new OpenRouterImageGenProvider({
+            apiKey: cfg.openrouterApiKey,
+            model: cfg.openrouterModel,
           });
         }
         if (

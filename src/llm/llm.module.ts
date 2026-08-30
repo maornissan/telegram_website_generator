@@ -8,6 +8,7 @@ import { AzureOpenAiLlmProvider } from './providers/azure-openai-llm.provider';
 import { MockLlmProvider } from './providers/mock-llm.provider';
 import { OpenAiLlmProvider } from './providers/openai-llm.provider';
 import { BedrockLlmProvider } from './providers/bedrock.provider';
+import { OpenRouterLlmProvider } from './providers/openrouter';
 
 @Global()
 @Module({
@@ -50,6 +51,13 @@ import { BedrockLlmProvider } from './providers/bedrock.provider';
               maxTokens: llm.maxTokens,
               temperature: llm.temperature,
               isClaude: llm.bedrockIsClaude,
+            });
+          case 'openrouter':
+            return new OpenRouterLlmProvider({
+              apiKey: llm.openrouterApiKey!,
+              model: llm.openrouterModel,
+              maxTokens: llm.maxTokens,
+              temperature: llm.temperature,
             });
           default:
             return new MockLlmProvider();

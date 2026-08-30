@@ -4,6 +4,8 @@ import * as Joi from 'joi';
 interface ProviderEnv {
   LLM_PROVIDER?: string;
   ANTHROPIC_API_KEY?: string;
+  OPENROUTER_API_KEY?: string;
+  OPENROUTER_MODEL?: string;
   OPENAI_API_KEY?: string;
   AZURE_OPENAI_API_KEY?: string;
   AZURE_OPENAI_ENDPOINT?: string;
@@ -18,6 +20,8 @@ interface ProviderEnv {
   IMAGEGEN_AZURE_OPENAI_API_KEY?: string;
   IMAGEGEN_AZURE_OPENAI_ENDPOINT?: string;
   IMAGEGEN_AZURE_OPENAI_DEPLOYMENT?: string;
+  IMAGEGEN_OPENROUTER_API_KEY?: string;
+  IMAGEGEN_OPENROUTER_MODEL?: string;
 }
 
 /**
@@ -46,7 +50,7 @@ export const envValidationSchema = Joi.object({
 
   // LLM
   LLM_PROVIDER: Joi.string()
-    .valid('anthropic', 'openai', 'azure', 'bedrock', 'mock')
+    .valid('anthropic', 'openai', 'azure', 'bedrock', 'mock', 'openrouter')
     .default('mock'),
   ANTHROPIC_API_KEY: Joi.string().optional(),
   ANTHROPIC_MODEL: Joi.string().optional(),
@@ -79,7 +83,7 @@ export const envValidationSchema = Joi.object({
 
   // Image generation (logo + optional AI section images)
   IMAGEGEN_PROVIDER: Joi.string()
-    .valid('openai', 'azure', 'mock')
+    .valid('openai', 'azure', 'mock', 'openrouter')
     .default('mock'),
   IMAGEGEN_OPENAI_API_KEY: Joi.string().optional(),
   IMAGEGEN_MODEL: Joi.string().optional(),
@@ -87,6 +91,8 @@ export const envValidationSchema = Joi.object({
   IMAGEGEN_AZURE_OPENAI_ENDPOINT: Joi.string().uri().optional(),
   IMAGEGEN_AZURE_OPENAI_DEPLOYMENT: Joi.string().optional(),
   IMAGEGEN_AZURE_OPENAI_API_VERSION: Joi.string().optional(),
+  IMAGEGEN_OPENROUTER_API_KEY: Joi.string().optional(),
+  IMAGEGEN_OPENROUTER_MODEL: Joi.string().optional(),
 })
   // Enforce credentials only when the matching real provider is selected.
   .custom((value: ProviderEnv, helpers) => {
